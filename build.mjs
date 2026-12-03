@@ -8,3 +8,5 @@ html=html.replace(/<html lang="en"/,'<html lang="pt-BR"').replace(/<title>[\s\S]
 html=html.replace('</head>','<meta name="description" content="Dr. David Gusmão, médico ortopedista focado em quadril e cartilagem. Porto Alegre, São Paulo e telemedicina."><meta property="og:title" content="Dr. David Gusmão | Ortopedia"><style>html:not(.dg-ready) body{visibility:hidden}a[aria-disabled=true]{cursor:default}a[hidden]{display:none!important}</style></head>');
 html=html.replace('</body>','<script src="/david-content.js"></script></body>');
 await mkdir("dist",{recursive:true});await writeFile("dist/index.html",html);await writeFile("dist/david-content.js",await readFile("david-content.js"));console.log("Original Althea source preserved: "+html.length+" characters; native Framer style and runtime retained.");
+
+await writeFile("dist/hero-quadril.webp",await readFile("hero-quadril.webp"));
