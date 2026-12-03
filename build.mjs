@@ -31,3 +31,6 @@ await writeFile("dist/telemedicina.webp",await readFile("telemedicina.webp"));
 await writeFile("dist/artigo-protese-quadril.webp",await readFile("artigo-protese-quadril.webp"));
 await writeFile("dist/artigo-infiltracao-joelho.webp",await readFile("artigo-infiltracao-joelho.webp"));
 await writeFile("dist/artigo-artrose.webp",await readFile("artigo-artrose.webp"));
+
+await mkdir("dist/artigos",{recursive:true});
+for (const file of ["estilo.css","protese-de-quadril.html","infiltracoes-no-joelho.html","anti-inflamatorios-artrose.html"]) await writeFile("dist/artigos/"+file,await readFile("artigos/"+file));
