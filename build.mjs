@@ -25,3 +25,5 @@ await writeFile("dist/diagnostico-poster.webp",await readFile("diagnostico-poste
 
 await writeFile("dist/recuperacao-quadril.gif",await readFile("recuperacao-quadril.gif"));
 await writeFile("dist/recuperacao-poster.webp",await readFile("recuperacao-poster.webp"));
+
+await writeFile("dist/telemedicina.webp",await readFile("telemedicina.webp"));
