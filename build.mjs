@@ -34,3 +34,8 @@ await writeFile("dist/artigo-artrose.webp",await readFile("artigo-artrose.webp")
 
 await mkdir("dist/artigos",{recursive:true});
 for (const file of ["estilo.css","protese-de-quadril.html","infiltracoes-no-joelho.html","anti-inflamatorios-artrose.html"]) await writeFile("dist/artigos/"+file,await readFile("artigos/"+file));
+
+await writeFile("dist/condicao-joelho.webp",await readFile("condicao-joelho.webp"));
+await writeFile("dist/condicao-quadril.webp",await readFile("condicao-quadril.webp"));
+await writeFile("dist/condicao-cartilagem.webp",await readFile("condicao-cartilagem.webp"));
+await writeFile("dist/mapa-3d.webp",await readFile("mapa-3d.webp"));
