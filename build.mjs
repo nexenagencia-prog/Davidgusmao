@@ -5,3 +5,9 @@ for(const path of ["index.html","david-content.js",...["hero-quadril.webp","davi
 const results=await Promise.allSettled(assets.map(async a=>{const res=await fetch(a.url,{signal:AbortSignal.timeout(30000),headers:{"User-Agent":"DavidGusmaoWebsite/1.0 (https://davidgusmao.vercel.app/; asset migration)"}});if(!res.ok)throw Error(a.path+" HTTP "+res.status);const bytes=Buffer.from(await res.arrayBuffer());if(bytes.length<20)throw Error(a.path+" empty");await mkdir(dirname("dist/"+a.path),{recursive:true});await writeFile("dist/"+a.path,bytes);await mkdir("dist/_asset-transfer",{recursive:true});await writeFile("dist/_asset-transfer/"+a.path.replaceAll("/","_")+".txt",bytes.toString("base64"));return {path:a.path,size:bytes.length}}));
 const status=results.map((x,i)=>x.status==="fulfilled"?x.value:{path:assets[i].path,error:String(x.reason)});await writeFile("dist/_asset-transfer/manifest.json",JSON.stringify(status));console.log(JSON.stringify(status));
 if(status.some(x=>x.error))throw Error("Asset migration incomplete");
+
+// Export compact, split archive for one-time repository migration.
+import {gzipSync} from "node:zlib";
+const archive=JSON.stringify(await Promise.all(assets.map(async a=>({path:a.path,data:(await readFile("dist/"+a.path)).toString("base64")}))));
+const packed=gzipSync(Buffer.from(archive),{level:9}).toString("base64");
+const size=280000;const parts=[];for(let i=0;i<packed.length;i+=size){const part=packed.slice(i,i+size),name="pack-"+String(parts.length).padStart(2,"0")+".txt";await writeFile("dist/_asset-transfer/"+name,part);parts.push({name,length:part.length})}await writeFile("dist/_asset-transfer/pack-index.json",JSON.stringify({parts,assets:assets.length,bytes:packed.length}));
