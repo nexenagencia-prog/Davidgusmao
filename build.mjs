@@ -1,0 +1,10 @@
+import {mkdir,writeFile,readFile} from "node:fs/promises";
+const source="https://althea-ortho.framer.website/";
+const response=await fetch(source,{signal:AbortSignal.timeout(25000),headers:{"User-Agent":"Mozilla/5.0"}});
+if(!response.ok)throw Error("Template unavailable: "+response.status);
+let html=await response.text();
+if(!html.includes("data-framer-hydrate-v2")||!html.includes("Funnel Display")||html.length<100000)throw Error("Reference HTML not valid");
+html=html.replace(/<html lang="en"/,'<html lang="pt-BR"').replace(/<title>[\s\S]*?<\/title>/,'<title>Dr. David Gusmão | Ortopedia do Quadril</title>').replace(/<link rel="canonical"[^>]*>/i,'<link rel="canonical" href="https://davidgusmao.vercel.app/">').replace(/<meta property="og:url"[^>]*>/i,'<meta property="og:url" content="https://davidgusmao.vercel.app/">').replace(/<meta (?:name|property)="(?:description|og:description|twitter:description)"[^>]*>/gi,'').replace(/<meta (?:name|property)="(?:og:title|twitter:title)"[^>]*>/gi,'').replace(/<script\b[^>]*src="https:\/\/events\.framer\.com\/[^"]*"[^>]*>[\s\S]*?<\/script>/gi,'');
+html=html.replace('</head>','<meta name="description" content="Dr. David Gusmão, médico ortopedista focado em quadril e cartilagem. Porto Alegre, São Paulo e telemedicina."><meta property="og:title" content="Dr. David Gusmão | Ortopedia"><style>html:not(.dg-ready) body{visibility:hidden}a[aria-disabled=true]{cursor:default}a[hidden]{display:none!important}</style></head>');
+html=html.replace('</body>','<script src="/david-content.js"></script></body>');
+await mkdir("dist",{recursive:true});await writeFile("dist/index.html",html);await writeFile("dist/david-content.js",await readFile("david-content.js"));console.log("Original Althea source preserved: "+html.length+" characters; native Framer style and runtime retained.");
