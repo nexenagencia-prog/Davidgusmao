@@ -10,3 +10,5 @@ html=html.replace('</body>','<script src="/david-content.js"></script></body>');
 await mkdir("dist",{recursive:true});await writeFile("dist/index.html",html);await writeFile("dist/david-content.js",await readFile("david-content.js"));console.log("Original Althea source preserved: "+html.length+" characters; native Framer style and runtime retained.");
 
 await writeFile("dist/hero-quadril.webp",await readFile("hero-quadril.webp"));
+
+await writeFile("dist/david-retrato.webp",await readFile("david-retrato.webp"));
