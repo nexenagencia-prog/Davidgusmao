@@ -27,3 +27,7 @@ await writeFile("dist/recuperacao-quadril.gif",await readFile("recuperacao-quadr
 await writeFile("dist/recuperacao-poster.webp",await readFile("recuperacao-poster.webp"));
 
 await writeFile("dist/telemedicina.webp",await readFile("telemedicina.webp"));
+
+await writeFile("dist/artigo-protese-quadril.webp",await readFile("artigo-protese-quadril.webp"));
+await writeFile("dist/artigo-infiltracao-joelho.webp",await readFile("artigo-infiltracao-joelho.webp"));
+await writeFile("dist/artigo-artrose.webp",await readFile("artigo-artrose.webp"));
