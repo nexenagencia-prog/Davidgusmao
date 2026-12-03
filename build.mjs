@@ -12,3 +12,6 @@ await mkdir("dist",{recursive:true});await writeFile("dist/index.html",html);awa
 await writeFile("dist/hero-quadril.webp",await readFile("hero-quadril.webp"));
 
 await writeFile("dist/david-retrato.webp",await readFile("david-retrato.webp"));
+
+await writeFile("dist/david-retrato-hd.webp",await readFile("david-retrato-hd.webp"));
+await writeFile("dist/hero-quadril.gif",await readFile("hero-quadril.gif"));
