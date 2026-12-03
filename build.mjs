@@ -17,3 +17,5 @@ await writeFile("dist/david-retrato-hd.webp",await readFile("david-retrato-hd.we
 await writeFile("dist/hero-quadril.gif",await readFile("hero-quadril.gif"));
 
 await writeFile("dist/diagnostico-quadril.webp",await readFile("diagnostico-quadril.webp"));
+
+await writeFile("dist/diagnostico-lateral.webp",await readFile("diagnostico-lateral.webp"));
