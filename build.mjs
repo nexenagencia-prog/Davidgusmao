@@ -52,3 +52,7 @@ await writeFile("dist/condicao-cartilagem.webp",await readFile("condicao-cartila
 await writeFile("dist/mapa-3d.webp",await readFile("mapa-3d.webp"));
 
 await writeFile("dist/mapa-real.html",await readFile("mapa-real.html"));
+
+// Publicly licensed city photographs. Store locally for reliable loading.
+const cityPhotos=[{"file":"formacao-bologna.jpg","url":"https://upload.wikimedia.org/wikipedia/commons/a/af/Piazza_Maggiore_-_Panoramica.jpg"},{"file":"formacao-exeter.jpg","url":"https://upload.wikimedia.org/wikipedia/commons/9/94/Exeter_-_Cathedral_western_fa%C3%A7ade_01.jpg"},{"file":"formacao-eua.jpg","url":"https://upload.wikimedia.org/wikipedia/commons/9/97/Chicago_Skyline_Illinois.jpg"}];
+for(const city of cityPhotos){try{const res=await fetch(city.url,{signal:AbortSignal.timeout(20000),headers:{"User-Agent":"DavidGusmaoWebsite/1.0 (https://davidgusmao.vercel.app/; city photo attribution)"}});if(!res.ok||!res.headers.get("content-type")?.includes("image/jpeg"))throw Error("Photo HTTP "+res.status);const bytes=Buffer.from(await res.arrayBuffer());if(bytes.length<1000||bytes[0]!==255||bytes[1]!==216)throw Error("Invalid JPEG");await writeFile("dist/"+city.file,bytes);console.log("City photo: "+city.file+" "+bytes.length)}catch(err){console.warn("Local image unavailable; browser uses original URL: "+city.file+" "+err.message)}}
