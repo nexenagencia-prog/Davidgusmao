@@ -1,0 +1,1 @@
+{"name":"dg-layout-check","private":true,"type":"module","dependencies":{"@sparticuz/chromium":"136.0.0","playwright-core":"1.52.0"}}
