@@ -39,3 +39,5 @@ await writeFile("dist/condicao-joelho.webp",await readFile("condicao-joelho.webp
 await writeFile("dist/condicao-quadril.webp",await readFile("condicao-quadril.webp"));
 await writeFile("dist/condicao-cartilagem.webp",await readFile("condicao-cartilagem.webp"));
 await writeFile("dist/mapa-3d.webp",await readFile("mapa-3d.webp"));
+
+await writeFile("dist/mapa-real.html",await readFile("mapa-real.html"));
